@@ -21,6 +21,7 @@ input{
     border: 1px solid rgb(183, 187, 186);
     padding-left: 10px;
     color: gray;
+    width:auto;
 }
 
 /* Shared between Education and Profession */
@@ -111,6 +112,10 @@ ul{
 }
 
 .datesStyle{
-    display: flex;
-    justify-content: space-between;
+    /* display: flex;
+    justify-content: space-evenly; */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 130px));
+    justify-content: center;
+    gap: 10%;
 }

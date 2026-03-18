@@ -2,8 +2,8 @@ import { useState } from "react";
 import styles from '../styles/Education.module.css'
 import shared from '../styles/CommonStyles.module.css'
 
-export default function Education(){
-    const [educations, setEducation] = useState([{id: 0, schoolName: "", study:"", start:"", end:""}]);
+export default function Education({setEducationBody}){
+    const [educations, setEducation] = useState([{id: 0, schoolName: "school", study:"study", start:"2026-03-01", end:"2026-03-05"}]);
 
     function handleChange(e){
         setEducation(educations.map(item => {
@@ -32,26 +32,30 @@ export default function Education(){
     }
 
     function handleDelete(e){
-        setEducation(educations.filter(item => "delete_"+item.id != e.target.id))
+        const updatedList = educations.filter(item => "delete_"+item.id != e.target.id)
+        setEducation(updatedList);
+        setEducationBody(updatedList);
     }
 
     function handleSubmit(newEducation, e){
         e.preventDefault();
         const formClicked = document.querySelector("#form_"+newEducation.id);
+        const educationSection = document.querySelector("#education");
         
         if(!formClicked.checkValidity()){
             formClicked.reportValidity();
             return;
         }
 
-        setEducation(educations.map(item => {
+        const updatedList = educations.map(item => {
             if("submit_"+item.id === newEducation.id){
                 return newEducation
             }else {
                 return item
             }
-        }))
-        console.log(educations)
+        })
+
+        setEducation(updatedList)
 
         // switch from Submit to Edit button
         const editBtn = formClicked.querySelector("#edit_"+ newEducation.id);
@@ -61,6 +65,9 @@ export default function Education(){
 
         // input as read only
         formClicked.querySelectorAll("input").forEach(input => input.setAttribute("readOnly", true))
+
+        educationSection.hidden = false;
+        setEducationBody(updatedList);
     }
 
     function handleEdit(e){

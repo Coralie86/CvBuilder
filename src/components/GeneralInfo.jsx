@@ -2,8 +2,8 @@ import { useState } from "react";
 import styles from '../styles/GeneralInfo.module.css'
 import shared from '../styles/CommonStyles.module.css'
 
-export default function GeneralInfo(){
-    const [info, setInfo] = useState({name: "", email: "", phone: ""})
+export default function GeneralInfo({infoHeader, setInfoHeader}){
+    const [info, setInfo] = useState({name: "Chuck Norris", email: "test@test.com", phone: "11111111"})
 
     function handleName(e){
         setInfo({...info, name:e.target.value})
@@ -20,6 +20,8 @@ export default function GeneralInfo(){
     function handleSubmit(e){
         e.preventDefault();
         const formClicked = document.querySelector("#formGeneral");
+        const header = document.querySelector("#header");
+        const curri = document.querySelector("#curriculum");
         
         if(!formClicked.checkValidity()){
             formClicked.reportValidity();
@@ -34,6 +36,10 @@ export default function GeneralInfo(){
 
         // input as read only
         formClicked.querySelectorAll("input").forEach(input => input.setAttribute("readOnly", true))
+
+        header.hidden = false;
+        curri.hidden = false;
+        setInfoHeader({...infoHeader, name: info.name, phone: info.phone, email: info.email})
     }
 
     function handleEdit(e){

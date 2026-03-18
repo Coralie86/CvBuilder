@@ -1,0 +1,107 @@
+
+.app{
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+    grid-template-rows: auto;
+}
+
+.curriculum{
+    background-color: white;
+    margin-right: 10vw;
+    padding: 8% 8%;
+    height: auto;
+    align-self: start;
+}
+
+
+.header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid rgb(83, 104, 97);
+}
+
+.infoUser{
+    display: flex;
+    justify-content: center;
+    gap: 30%;
+    padding: 10px 0px;
+}
+
+h1{
+    margin: 0px;
+    color: rgb(30, 77, 68);
+}
+
+h2{
+    margin: 15px 2px;
+    color: rgb(30, 77, 68);
+}
+
+.educ{
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    grid-template-rows: auto;
+    column-gap: 4ch;
+    row-gap: 20px;;
+    margin-bottom: 20px;
+    border-left: 1px solid rgb(199, 197, 197);
+}
+
+.cellDate{
+    align-self: end;
+    color: rgb(105, 105, 105);
+    font-size: 13px;
+    text-align: center;
+    padding: 0px 10px;
+}
+
+.cellDateEnd{
+    align-self: start;
+    color: rgb(105, 105, 105);
+    font-size: 13px;
+    text-align: center;
+    padding: 0px 10px;
+}
+
+.cell{
+    overflow-wrap: break-word;
+    word-break: break-word;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.span{
+    grid-row: 1/3;
+    grid-column: 2/3;
+}
+
+.study{
+    font-style: italic;
+    font-size: 14px;
+    color: rgb(77, 76, 76);
+}
+
+.separation:not(:last-child){
+    border: 0.5px solid rgb(233, 231, 231);
+    width: 20vw;
+    margin: 0 auto 20px;
+}
+
+.education{
+    padding: 20px 0;
+    border-bottom: 1px solid rgb(83, 104, 97);
+}
+
+.descr{
+    grid-column: 2/3;
+    grid-row: 2/3;
+}
+
+.compPosi{
+    grid-column: 2/3;
+    grid-row: 1/2;
+}

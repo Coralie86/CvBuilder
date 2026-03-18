@@ -2,8 +2,8 @@ import { useState } from "react";
 import styles from '../styles/Professional.module.css'
 import shared from '../styles/CommonStyles.module.css'
 
-export default function Profession(){
-    const [professions, setProfession] = useState([{id: 0, companyName: "", positionTitle:"", postDescription: "", start:"", end:""}]);
+export default function Profession({setProfessionBody}){
+    const [professions, setProfession] = useState([{id: 0, companyName: "company", positionTitle:"position", postDescription: "description", start:"2026-03-02", end:"2026-03-06"}]);
 
     function handleChange(e){
         setProfession(professions.map(item => {
@@ -35,26 +35,29 @@ export default function Profession(){
     }
 
     function handleDelete(e){
-        setProfession(professions.filter(item => "deleteProfession_"+item.id != e.target.id))
+        const updatedList = professions.filter(item => "deleteProfession_"+item.id != e.target.id)
+        setProfession(updatedList)
+        setProfessionBody(updatedList);
     }
 
     function handleSubmit(newProfession, e){
         e.preventDefault();
         const formClicked = document.querySelector("#formProfession_"+newProfession.id);
+        const professionSection = document.querySelector("#profession");
         
         if(!formClicked.checkValidity()){
             formClicked.reportValidity();
             return;
         }
 
-        setProfession(professions.map(item => {
+        const updatedList = professions.map(item => {
             if("submitProfession_"+item.id === newProfession.id){
                 return newProfession
             }else {
                 return item
             }
-        }))
-        console.log(professions)
+        })
+        setProfession(updatedList)
 
         // switch from Submit to Edit button
         const editBtn = formClicked.querySelector("#editProfession_"+ newProfession.id);
@@ -64,6 +67,9 @@ export default function Profession(){
 
         // input as read only
         formClicked.querySelectorAll("input").forEach(input => input.setAttribute("readOnly", true))
+
+        professionSection.hidden = false;
+        setProfessionBody(updatedList);
     }
 
     function handleEdit(e){
